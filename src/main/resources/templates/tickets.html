@@ -3,9 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <title>Ärenden</title>
+    <link rel="stylesheet" th:href="@{/css/helpdesk.css}">
 </head>
 <body>
-<h1>Ärenden</h1>
+
+<header class="page-header">
+    <h1>Ärenden</h1>
+
+    <div class="account">
+        <span>
+            Inloggad som <strong th:text="${loggedInUsername}"></strong>
+            (<span th:text="${loggedInRole}"></span>)
+        </span>
+
+        <form class="logout-form" th:action="@{/logout}" method="post">
+            <button type="submit">Logga ut</button>
+        </form>
+    </div>
+</header>
 
 <form th:action="@{/tickets}" method="post">
     <input type="hidden" name="userId" th:value="${userId}">
@@ -27,6 +42,8 @@
 
 <h2>Ärendelista</h2>
 
+<div class="table-wrap">
+
 <table>
     <thead>
     <tr>
@@ -38,6 +55,8 @@
     </tr>
     </thead>
     <tbody>
+
+
     <tr th:each="ticket : ${tickets}">
         <td th:text="${ticket.id}"></td>
         <td>
@@ -54,5 +73,6 @@
     </tbody>
 </table>
     </table>
+</div>
 </body>
  </html>
