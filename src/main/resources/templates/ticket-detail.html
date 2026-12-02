@@ -3,17 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <title>Ärendedetaljer</title>
+    <link rel="stylesheet" th:href="@{/css/helpdesk.css}">
 </head>
 <body>
-<h1 th:text="${ticket.title}">Ärendets titel</h1>
+
+<header class="page-header">
+    <h1 th:text="${ticket.title}">Ärendets titel</h1>
+
+    <div class="account">
+        <span>
+            Inloggad som <strong th:text="${loggedInUsername}"></strong>
+            (<span th:text="${loggedInRole}"></span>)
+        </span>
+
+        <form class="logout-form" th:action="@{/logout}" method="post">
+            <button type="submit">Logga ut</button>
+        </form>
+    </div>
+</header>
+
 <p th:text="${ticket.description}"></p>
 <p>Status: <span th:text="${ticket.status}"></span></p>
 
+
+<a th:href="@{/tickets}">← Tillbaka till ärendelistan</a>
 <form th:if="${isAgent}"
       th:action="@{/tickets/{id}/status(id=${ticket.id})}"
       method="post">
     <label for="status">Ändra status</label>
     <select id="status" name="status">
+        <p>
+            Tilldelad:
+            <span th:text="${ticket.assignedTo != null ? ticket.assignedTo.username : 'Ej tilldelat'}">
+        Ej tilldelat
+    </span>
+        </p>
         <option th:each="status : ${statuses}"
                 th:value="${status.name()}"
                 th:text="${status.name()}"

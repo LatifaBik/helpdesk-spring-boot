@@ -1,5 +1,6 @@
 package org.example.helpdeskspringboot.config;
 
+import org.example.helpdeskspringboot.entity.User;
 import org.example.helpdeskspringboot.repository.UserRepository;
 import org.example.helpdeskspringboot.service.UserService;
 import org.springframework.boot.CommandLineRunner;
@@ -42,18 +43,27 @@ public class SecurityConfig {
 
     @Bean
     @Profile("local")
-    public CommandLineRunner createTestUser(
+    public CommandLineRunner createDemoUsers(
             UserRepository userRepository, UserService userService) {
-
         return args -> {
-            //String username = "testuser";
-            String username = "helpdesk-test-user";
-            String password = System.getenv("HELPDESK_TEST_PASSWORD");
+            createDemoUserIfMissing(
+                    userRepository, userService,
+                    "helpdesk-test-user", System.getenv("HELPDESK_TEST_PASSWORD"),
+                    User.Role.USER);
 
-            if (password != null && !password.isBlank()
-                    && userRepository.findByUsername(username).isEmpty()) {
-                userService.createUser(username, password);
-            }
+            createDemoUserIfMissing(
+                    userRepository, userService,
+                    "helpdesk-test-agent", System.getenv("HELPDESK_AGENT_PASSWORD"),
+                    User.Role.AGENT);
         };
+    }
+
+    private void createDemoUserIfMissing(
+            UserRepository userRepository, UserService userService,
+            String username, String password, User.Role role) {
+        if (password != null && !password.isBlank()
+                && userRepository.findByUsername(username).isEmpty()) {
+            userService.createUser(username, password, role);
+        }
     }
 }

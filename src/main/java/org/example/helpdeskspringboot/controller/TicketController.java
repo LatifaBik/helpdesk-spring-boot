@@ -37,9 +37,11 @@ public class TicketController {
 
     @GetMapping("/tickets")
     public String showTickets(Principal principal, Model model) {
+
         User user = userRepository.findByUsername(principal.getName())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.FORBIDDEN));
-
+        model.addAttribute("loggedInUsername", user.getUsername());
+        model.addAttribute("loggedInRole", user.getRole());
         model.addAttribute("userId", user.getId());
 
         if (user.getRole() == User.Role.AGENT) {

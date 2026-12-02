@@ -3,9 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <title>Ärenden</title>
+    <link rel="stylesheet" th:href="@{/css/helpdesk.css}">
 </head>
 <body>
-<h1>Ärenden</h1>
+
+<header class="page-header">
+    <h1>Ärenden</h1>
+
+    <div class="account">
+        <span>
+            Inloggad som <strong th:text="${loggedInUsername}"></strong>
+            (<span th:text="${loggedInRole}"></span>)
+        </span>
+
+        <form class="logout-form" th:action="@{/logout}" method="post">
+            <button type="submit">Logga ut</button>
+        </form>
+    </div>
+</header>
 
 <form th:action="@{/tickets}" method="post">
     <input type="hidden" name="userId" th:value="${userId}">
@@ -27,18 +42,37 @@
 
 <h2>Ärendelista</h2>
 
+<div class="table-wrap">
+
 <table>
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Titel</th>
+        <th scope="col">Skapat av</th>
+        <th scope="col">Status</th>
+        <th scope="col">Tilldelad</th>
+    </tr>
+    </thead>
     <tbody>
+
+
     <tr th:each="ticket : ${tickets}">
-        <td th:text="|#${ticket.id}|"></td>
+        <td th:text="${ticket.id}"></td>
         <td>
             <a th:href="@{/tickets/{id}(id=${ticket.id})}"
-
                th:text="${ticket.title}"></a>
         </td>
+        <td th:text="${ticket.createdBy != null ? ticket.createdBy.username : 'Okänd'}"></td>
         <td th:text="${ticket.status}"></td>
+        <td th:text="${ticket.assignedTo != null ? ticket.assignedTo.username : 'Ej tilldelat'}"></td>
     </tr>
-</tbody>
+    <tr th:if="${#lists.isEmpty(tickets)}">
+        <td colspan="5">Inga ärenden att visa.</td>
+    </tr>
+    </tbody>
+</table>
     </table>
+</div>
 </body>
  </html>
