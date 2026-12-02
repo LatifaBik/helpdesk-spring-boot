@@ -28,17 +28,31 @@
 <h2>Ärendelista</h2>
 
 <table>
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Titel</th>
+        <th scope="col">Skapat av</th>
+        <th scope="col">Status</th>
+        <th scope="col">Tilldelad</th>
+    </tr>
+    </thead>
     <tbody>
     <tr th:each="ticket : ${tickets}">
-        <td th:text="|#${ticket.id}|"></td>
+        <td th:text="${ticket.id}"></td>
         <td>
             <a th:href="@{/tickets/{id}(id=${ticket.id})}"
-
                th:text="${ticket.title}"></a>
         </td>
+        <td th:text="${ticket.createdBy != null ? ticket.createdBy.username : 'Okänd'}"></td>
         <td th:text="${ticket.status}"></td>
+        <td th:text="${ticket.assignedTo != null ? ticket.assignedTo.username : 'Ej tilldelat'}"></td>
     </tr>
-</tbody>
+    <tr th:if="${#lists.isEmpty(tickets)}">
+        <td colspan="5">Inga ärenden att visa.</td>
+    </tr>
+    </tbody>
+</table>
     </table>
 </body>
  </html>

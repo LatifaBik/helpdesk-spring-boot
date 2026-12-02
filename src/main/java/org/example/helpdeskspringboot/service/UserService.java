@@ -20,10 +20,14 @@ public class UserService {
     }
 
     public User createUser(String username, String password) {
+        return createUser(username, password, User.Role.USER);
+    }
+
+    public User createUser(String username, String password, User.Role role) {
         User user = new User();
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
-        user.setRole(User.Role.USER);
+        user.setRole(role);
         return userRepository.save(user);
     }
 
